@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>大切な気持ち</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif;
+    overflow: hidden;
+}
+
+/* Background romantis */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("bg.jpg") center/cover no-repeat;
+    filter: brightness(0.6);
+    z-index: -2;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+h1 { color: #ff4d6d; }
+p { font-size: 18px; line-height: 1.8; }
+
+/* tombol */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #999;
+    color: white;
+    position: absolute;
+}
+
+/* hati jatuh */
+.heart {
+    position: fixed;
+    color: pink;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-100px);}
+    100% {transform: translateY(100vh);}
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #ff4d6d;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Lagu -->
+<audio id="bgm" loop>
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+<h1>伝えたいことがあります</h1>
+
+<p>
+実は、ずっと前からあなたのことが好きでした。<br>
+もしよかったら、付き合ってくれませんか？
+</p>
+
+<h2>私と付き合ってくれますか？ ❤️</h2>
+
+<div>
+<button class="yes" onclick="acceptLove()">YES 💕</button>
+<button class="no" id="noBtn">NO 😢</button>
+</div>
+
+<button onclick="document.getElementById('bgm').play()">
+🎵 音楽を再生
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+/* YES ditekan */
+function acceptLove(){
+    document.getElementById("result").innerHTML =
+    "ありがとう！！すごく嬉しいです ❤️";
+}
+
+/* tombol NO kabur */
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.top = Math.random() * window.innerHeight + "px";
+    noBtn.style.left = Math.random() * window.innerWidth + "px";
+});
+
+/* animasi hati */
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.animationDuration = (Math.random()*3+2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=> heart.remove(),5000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
